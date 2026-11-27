@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+# 离线图片包体积较大，默认不提交进 Git（HTML 会自动直连官方高速 WebP，离线备份留在本地即可）
+assets/atlas_images/

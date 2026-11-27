@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "owner": "梅子♣️",
+  "note": "跨任意工作场景通用的 6 套个人私藏视觉皮肤包（短视频、电商详情页、海报封面、PPT 提案均可直接蒙皮调用）",
+  "kits": [
+    {
+      "id": "apple-minimal-tech",
+      "name": "Apple 极简科技感口播皮肤",
+      "vibe": "干净、高级、强信任感、现代科技叙事（复刻 riverisbuilding / 恐龙哥 / 周泽晨）",
+      "bestFor": ["科技感口播短视频", "知识拆解", "PPT/商业提案", "产品卖点演示"],
+      "palette": {
+        "bg": "#F5F5F7",
+        "surface": "#FFFFFF",
+        "ink": "#1D1D1F",
+        "muted": "#6E6E73",
+        "accent": "#0071E3"
+      },
+      "typography": "极简无衬线（PingFang SC Semibold 标题 + Regular 正文），字距微收、大留白",
+      "motionProfile": "丝滑弹簧缓动（cubic-bezier(0.22,1,0.36,1)）、顶部4段进度条、0.8s数字滚动开场、无花哨抖动",
+      "promptSnippet": "Apple keynote minimal editorial style, clean off-white canvas #F5F5F7, crisp dark typography #1D1D1F, single royal blue accent #0071E3, generous whitespace, glassmorphism cards with subtle shadow, zero clutter"
+    },
+    {
+      "id": "warm-editorial-zine",
+      "name": "暖米白杂志手账拼贴皮肤",
+      "vibe": "文艺、克制、12年美术生审美温度（复刻 一页枝鸥 × 李叙Lorn）",
+      "bestFor": ["抖音/小红书高点击封面", "生活方式Vlog", "品牌故事海报", "高端电商详情页"],
+      "palette": {
+        "bg": "#F7F4EE",
+        "surface": "#FFFDFA",
+        "ink": "#23221F",
+        "muted": "#6E6A61",
+        "accent": "#4E6756"
+      },
+      "typography": "人文宋体标题（Songti SC）+ 纤细无衬线正文 + 大号半透明英文衬底",
+      "motionProfile": "纸质拼贴轻落、柔光叠化、缓慢推镜、轻胶片颗粒呼吸感",
+      "promptSnippet": "Warm editorial paper collage aesthetic, cream paper texture #F7F4EE, forest sage accent #4E6756, torn paper photo frames, serif headlines paired with translucent oversized English backdrop typography, soft film grain"
+    },
+    {
+      "id": "fuji-forest-film",
+      "name": "低饱和富士森系胶片皮肤",
+      "vibe": "电影呼吸感、松弛自然、高级去数码味（复刻 ahua × 大疆直出优化）",
+      "bestFor": ["户外爬山/露营Vlog", "亲子自然记录", "旅行短片", "自然风产品摄影"],
+      "palette": {
+        "bg": "#2B342D",
+        "surface": "#E9E4D8",
+        "ink": "#F6F3EC",
+        "muted": "#A9B2A6",
+        "accent": "#C98D63"
+      },
+      "typography": "极简纤细纯白中文 + 浅米白小一号韩语 해요체，完全无底框仅轻柔投影",
+      "motionProfile": "极缓推拉相机（1.00→1.05）、60%环境音与独立民谣留白、90%利落硬切",
+      "promptSnippet": "Fujifilm Classic Chrome low-saturation forest cinema look, lifted matte blacks, soft highlights, subtle 35mm film grain, natural sunlight dappled through leaves, calm breathing space"
+    },
+    {
+      "id": "dark-cyber-data",
+      "name": "暗黑高对比科技数据流皮肤",
+      "vibe": "强视觉冲击、极客质感、高信息密度（复刻 SuperCC × 明朗指北 × 阿语）",
+      "bestFor": ["数据拆解短视频", "高转化避坑清单", "SaaS/数码产品展示", "高对比海报"],
+      "palette": {
+        "bg": "#0D0F14",
+        "surface": "#171B24",
+        "ink": "#F5F7FA",
+        "muted": "#8C95A6",
+        "accent": "#F5B73B"
+      },
+      "typography": "粗体无衬线高对比大字 + 等宽数字字体（Tabular Nums），关键数字琥珀金/荧光绿点睛",
+      "motionProfile": "扫描线标注、放大镜聚焦、暗场聚焦灯、代码/终端打字机揭示",
+      "promptSnippet": "Sleek dark mode tech presentation aesthetic, obsidian charcoal background #0D0F14, crisp white geometric typography, amber gold highlight #F5B73B, subtle dot grid, glowing data cards and sharp micro-annotations"
+    },
+    {
+      "id": "artist-paper-sketch",
+      "name": "美术生白纸手绘笔记皮肤",
+      "vibe": "亲切直观、极高收藏率、一眼记住12年美术生（复刻 嗯噼嘻 × 六叔动态流程图）",
+      "bestFor": ["路线攻略/避坑地图", "科普机制图解", "食谱/配方卡片", "教学步骤拆解"],
+      "palette": {
+        "bg": "#FDFBF7",
+        "surface": "#FFFFFF",
+        "ink": "#1F1E1C",
+        "muted": "#706B63",
+        "accent": "#C85A32"
+      },
+      "typography": "手写质感标题 + 干净无衬线注释 + 马克笔圈注/虚线箭头",
+      "motionProfile": "真实笔顺一笔画路径生长（PencilDraw / Hand-drawn Ellipse）、纸面微纹理",
+      "promptSnippet": "Hand-drawn editorial sketchbook aesthetic on warm off-white paper #FDFBF7, fine ink line illustrations, terracotta marker circles and dashed directional arrows #C85A32, clean diagram layout"
+    },
+    {
+      "id": "korean-indie-soft",
+      "name": "韩系清透清新商业皮肤",
+      "vibe": "清透通透、高信赖度、高点击转化（适配 Coupang 韩国站详情页 & 韩系亲子/日常）",
+      "bestFor": ["Coupang 韩国站商品详情页", "韩系好物种草", "柔和日常记录", "母婴/家居视觉"],
+      "palette": {
+        "bg": "#FAF9F7",
+        "surface": "#FFFFFF",
+        "ink": "#222222",
+        "muted": "#7A7772",
+        "accent": "#E87A5D"
+      },
+      "typography": "清透高行距中韩混排（PingFang SC + Apple SD Gothic Neo），卖点卡片圆角 16px",
+      "motionProfile": "轻柔滑入、高明度柔和光影、干净留白对比块",
+      "promptSnippet": "Clean Korean lifestyle & e-commerce editorial aesthetic, bright airy natural light, soft ivory canvas #FAF9F7, warm coral accent #E87A5D, crisp product photography, refined bilingual Korean-Chinese layout"
+    }
+  ]
+}

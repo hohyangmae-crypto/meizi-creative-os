@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meizi Creative OS｜跨场景视觉图鉴 · 风格库 · 白模 · 动效中枢</title>
+  <style>
+    :root {
+      --bg: #F6F3EC;
+      --card: #FFFDFA;
+      --soft: #EFEAE0;
+      --ink: #1F1E1B;
+      --muted: #6C675E;
+      --line: #E2DBD0;
+      --accent: #3F5D4D;
+      --accent-soft: #E5EFE9;
+      --warm: #BA6843;
+      --dark: #16181D;
+      --radius: 14px;
+      --shadow: 0 8px 26px rgba(31, 30, 27, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Apple SD Gothic Neo", "Noto Sans SC", sans-serif;
+      line-height: 1.6;
+      padding-bottom: 110px;
+    }
+    button, input, select { font-family: inherit; }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #F6F3EC;
+      display: grid;
+      place-items: center;
+      font-family: Georgia, serif;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand small {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+    .nav-tab:hover { background: var(--soft); color: var(--ink); }
+    .nav-tab.active {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 26px 24px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* Scenario Banner */
+    .scenario-bar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+    .scenario-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .scenario-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .pill:hover { border-color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Filter Console */
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); background: #fff; }
+    .select-box {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      font-size: 13.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .era-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .era-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .era-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .stats-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+      gap: 10px;
+    }
+
+    /* Atlas Grid */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+    .fx-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .fx-card:hover { transform: translateY(-3px); border-color: #C7BEB0; }
+    .fx-card.selected { border: 2px solid var(--accent); }
+    .fx-thumb {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      background: #E8E3D9;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .fx-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .35s ease;
+    }
+    .fx-card:hover .fx-thumb img { transform: scale(1.04); }
+    .fx-badge-era {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(22, 24, 29, 0.78);
+      color: #fff;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(6px);
+    }
+    .fx-fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.88);
+      cursor: pointer;
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+    }
+    .fx-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .fx-style-tag {
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .fx-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    .fx-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .fx-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Sticky Compare Tray */
+    .compare-tray {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,0.28);
+      display: none;
+      align-items: center;
+      gap: 14px;
+      max-width: calc(100vw - 32px);
+      flex-wrap: wrap;
+    }
+    .compare-tray.show { display: flex; }
+    .compare-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .compare-chip {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-chip button {
+      border: none;
+      background: none;
+      color: #ccc;
+      cursor: pointer;
+      padding: 0;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 18, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border-radius: 18px;
+      max-width: 1180px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: none;
+      background: var(--soft);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      margin-top: 10px;
+    }
+    @media (max-width: 820px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-main-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gallery-strip img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid var(--line);
+    }
+    .prompt-box {
+      background: #F4F0E7;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12.5px;
+      color: #36332E;
+      white-space: pre-wrap;
+      margin: 10px 0;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .compare-col {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .compare-col img {
+      width: 100%;
+      aspect-ratio: 3/2;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    /* Style Kits, Wireframes, Motion, Glossary Grids */
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-family: "Songti SC", Georgia, serif;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .kits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .kit-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .swatches { display: flex; gap: 6px; }
+    .swatch {
+      flex: 1;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 10px;
+      font-family: ui-monospace, monospace;
+      cursor: pointer;
+    }
+
+    /* Wireframe Visual Mockups */
+    .wf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .wf-canvas {
+      background: #ECEAE4;
+      border: 1.5px dashed #BDB6A8;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wf-bar {
+      display: flex;
+      gap: 4px;
+    }
+    .wf-bar span {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: #CFCAC0;
+    }
+    .wf-bar span.on { background: var(--accent); }
+    .wf-stage {
+      background: #FFFFFF;
+      border: 1px solid #D5D0C6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .wf-time {
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Motion Library */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .motion-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .motion-demo {
+      height: 36px;
+      border-radius: 8px;
+      background: #F1EDE4;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .motion-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 8px;
+      animation: pulseSlide 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseSlide {
+      0%, 100% { transform: translateX(0) scale(1); opacity: 0.7; }
+      50% { transform: translateX(12px) scale(1.25); opacity: 1; }
+    }
+
+    /* Glossary & GitHub */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .term-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .term-card h3 { margin: 0 0 4px; font-size: 15.5px; }
+    .term-analogy { font-size: 12.5px; color: var(--warm); font-weight: 600; margin-bottom: 6px; }
+    .term-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .github-box {
+      background: var(--dark);
+      color: #F2EFE9;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .code-block {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 12px 0;
+      color: #D8E8DD;
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 24px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <h1>Meizi Creative OS</h1>
+          <small>全场景视觉图鉴（504款）· 风格库 · 白模 · 动效 · AI 词典</small>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('atlas', this)">🎨 504视觉图鉴</button>
+        <button class="nav-tab" onclick="switchTab('kits', this)">✨ 我的风格库 (6)</button>
+        <button class="nav-tab" onclick="switchTab('wireframes', this)">📐 白模骨架库 (5)</button>
+        <button class="nav-tab" onclick="switchTab('motion', this)">⚡ 动效小动画库</button>
+        <button class="nav-tab" onclick="switchTab('glossary', this)">📖 陌生词典 & GitHub</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- TAB 1: 504 Visual Atlas -->
+    <section id="tab-atlas" class="panel active">
+      <div class="scenario-bar">
+        <div class="scenario-label">🎯 当前准备应用到的工作场景（一键切换，下方所有 AI 指令自动适配）：</div>
+        <div class="scenario-pills" id="scenarioPills"></div>
+      </div>
+
+      <div class="controls">
+        <div class="controls-row">
+          <input id="searchInput" class="search-input" type="text" placeholder="搜索 504 款视觉效果（中/英文名、年代、材质、胶片、glitch、3D、拼贴…）" oninput="applyFilters()" />
+          <select id="kindSelect" class="select-box" onchange="applyFilters()">
+            <option value="all">全部类型（历史321 + AI机器183）</option>
+            <option value="historical">仅看历史视觉史（1820s–2020s）</option>
+            <option value="digital">仅看 AI 与机器图像（8大章节）</option>
+          </select>
+          <select id="styleSelect" class="select-box" onchange="applyFilters()">
+            <option value="all">全部款式 / 流派</option>
+          </select>
+          <button id="favOnlyBtn" class="btn" onclick="toggleFavOnly()">★ 只看我的心仪收藏</button>
+          <button class="btn" onclick="resetFilters()">重置筛选</button>
+        </div>
+
+        <div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px; font-weight:600;">⏳ 按年代 / 机器章节一键定位：</div>
+          <div class="era-strip" id="eraStrip"></div>
+        </div>
+      </div>
+
+      <div class="stats-line">
+        <span id="atlasStats">正在加载 504 款视觉效果图…</span>
+        <span>💡 点击任意卡片可看高清大图+官方 Prompt；点击 <strong>「+ 对比」</strong> 可同时挑 2–4 款跨年代横向 PK！</span>
+      </div>
+
+      <div class="atlas-grid" id="atlasGrid"></div>
+      <div class="load-more-wrap" id="loadMoreWrap"></div>
+    </section>
+
+    <!-- TAB 2: Personal Style Kits -->
+    <section id="tab-kits" class="panel">
+      <div class="section-head">
+        <h2>梅子私藏跨场景风格库（6 套高转化皮肤）</h2>
+        <p>不局限任何单一工作场景：无论你是做科技感短视频口播、户外 Vlog、Coupang 电商详情页、小红书封面还是 PPT 提案，挑一套皮肤即可直接让 AI 整套「蒙皮」应用。</p>
+      </div>
+      <div class="kits-grid" id="kitsGrid"></div>
+    </section>
+
+    <!-- TAB 3: Wireframes -->
+    <section id="tab-wireframes" class="panel">
+      <div class="section-head">
+        <h2>可视化「白模（Wireframe / Animatic）」结构骨架库</h2>
+        <p>白模 = 上色渲染前的「素描结构图」。以后丢给我素材前，先点选一套白模定好节奏与画面分区，再从 504 图鉴或风格库里选一套皮肤往上一蒙，零返工直接出大片！</p>
+      </div>
+      <div class="wf-grid" id="wfGrid"></div>
+    </section>
+
+    <!-- TAB 4: Motion Primitives -->
+    <section id="tab-motion" class="panel">
+      <div class="section-head">
+        <h2>本机已装「动效小动画」直通库（108 张 Talkcraft + 450 HyperFrames）</h2>
+        <p>你电脑里已经装好了顶级 AI 博主的同款动效源码库！不用自己写代码，挑中哪个动效点击「复制召唤词」发给我，我直接复用真实源码并按你的风格库蒙皮进你的视频！</p>
+      </div>
+      <div class="controls">
+        <div class="controls-row">
+          <input id="motionSearch" class="search-input" type="text" placeholder="搜索动效（如：数字滚动、对比、进度条、放大镜、弹幕、转场、地图…）" oninput="renderMotion()" />
+          <select id="motionCat" class="select-box" onchange="renderMotion()">
+            <option value="all">全部 7 大动效类别</option>
+            <option value="字幕花字">字幕花字</option>
+            <option value="强调标注">强调标注</option>
+            <option value="数据信息图">数据信息图</option>
+            <option value="素材呈现">素材呈现 / 界面剧场</option>
+            <option value="转场结构">转场结构</option>
+            <option value="人物互动">人物互动</option>
+            <option value="运镜">运镜</option>
+          </select>
+          <select id="motionEnergy" class="select-box" onchange="renderMotion()">
+            <option value="all">全部能量档</option>
+            <option value="低">低能量（克制电影感）</option>
+            <option value="中">中能量（科技口播主力）</option>
+            <option value="高">高能量（前3秒暴击）</option>
+          </select>
+        </div>
+      </div>
+      <div class="stats-line">
+        <span id="motionStats">加载本机动效库中…</span>
+        <span>另有 <strong>HyperFrames 450+ 组件</strong>（3D/粒子/CRT/胶片颗粒/聊天卡/图表），直接用自然语言点菜即可调用！</span>
+      </div>
+      <div class="motion-grid" id="motionGrid"></div>
+    </section>
+
+    <!-- TAB 5: Glossary & GitHub -->
+    <section id="tab-glossary" class="panel">
+      <div class="section-head">
+        <h2>12 年美术生秒懂版：AI 主播陌生词白话词典 & GitHub 3 步上线</h2>
+        <p>把抖音 AI 主播嘴里的硬核黑话翻译成画室和导演的语言，并附 3 步把本网站免费发布到 GitHub Pages 的操作清单。</p>
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+      <div class="github-box">
+        <h3 style="margin-top:0; font-size:20px;">🚀 3 步把你的「视觉图鉴 + 风格库 + 白模 + 个人档案」部署到 GitHub（永久免费在线看）</h3>
+        <ol style="padding-left:20px; font-size:14px; color:#DDD9D0;">
+          <li>打开 <strong>github.com</strong> 登录 → 点右上角 <code>+</code> → <code>New repository</code> → 仓库名填 <code>meizi-creative-os</code> → 选 <strong>Public</strong>（想免费生成网页）或 <strong>Private</strong>（仅私密备份）→ <strong>不要勾选</strong> README，直接创建。</li>
+          <li>复制新建仓库的 HTTPS 地址，在 Mac 终端粘贴下面命令（或直接把地址发给我，我替你执行推送）：</li>
+        </ol>
+        <div class="code-block" id="ghCmd">cd /Users/songfenglin/.gemini/antigravity/scratch/meizi-creative-os
+git remote add origin https://github.com/你的用户名/meizi-creative-os.git
+git branch -M main
+git push -u origin main</div>
+        <button class="btn btn-primary" onclick="copyStr(document.getElementById('ghCmd').textContent)">复制推送命令</button>
+        <p style="font-size:13.5px; color:#C9C4BA; margin-top:14px;">
+          3. 推完后进 GitHub 仓库 → <strong>Settings → Pages</strong> → Branch 选 <code>main</code> / <code>(root)</code> → Save。约 1 分钟后就会生成你的永久专属网址 <code>https://你的用户名.github.io/meizi-creative-os/</code>，手机、iPad、电脑随时打开按年代和款式做视觉对比！
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Compare Tray -->
+  <div class="compare-tray" id="compareTray">
+    <span style="font-size:13px; font-weight:600;">⚖️ 已选对比 (<span id="compareCount">0</span>/4)：</span>
+    <div class="compare-chips" id="compareChips"></div>
+    <button class="btn btn-primary" onclick="openCompareModal()">开始同屏横向对比</button>
+    <button class="btn" style="background:transparent;color:#ccc;border-color:#555;" onclick="clearCompare()">清空</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <div class="toast" id="toast">已复制到剪贴板</div>
+
+  <script src="./data/atlas_504.js"></script>
+  <script src="./data/motion_library.js"></script>
+  <script>
+    const SCENARIOS = [
+      { id: "any", label: "🌐 通用全场景", instruction: "请参考该视觉风格的核心质感、构图与色彩逻辑，应用到我当前的设计/创作任务中" },
+      { id: "tech-video", label: "🎬 科技感短视频 & 口播", instruction: "请将该视觉风格「蒙皮」到我的科技感短视频/口播中（联动 video-main-workflow + video-talkcraft 动效库），给出分镜白模、调色与动效参数" },
+      { id: "ecommerce", label: "🛍️ 电商详情页 & 商品海报", instruction: "请将该视觉风格的材质、光影与排版基因应用到我的商品详情页/电商主图海报策划中，输出中韩双语视觉方向与出图提示词" },
+      { id: "cover", label: "🖼️ 杂志封面 & 社交媒体", instruction: "请参考该视觉效果的年代质感与版式语言，为我设计高点击率的杂志感拼贴封面（适配抖音/小红书）" },
+      { id: "ppt", label: "📊 PPT & 品牌提案", instruction: "请提炼该视觉风格的网格排版、色彩比例和图形符号，应用到商业提案 PPT / 品牌视觉手册中" },
+      { id: "photo", label: "📷 摄影 & 大疆胶片调色", instruction: "请参考该视觉风格的成像光学与色彩特征，给我一套可直接落地的拍摄布光与大疆/剪映调色参数" }
+    ];
+
+    const STYLE_KITS = [
+      {
+        id: "apple-minimal-tech",
+        name: "Apple 极简科技感口播皮肤",
+        vibe: "干净、克制、强信任感、顶级科技博主质感（riverisbuilding / 恐龙哥 / 周泽晨）",
+        bestFor: ["科技感口播短视频", "知识拆解", "PPT提案", "产品卖点演示"],
+        colors: ["#F5F5F7", "#FFFFFF", "#1D1D1F", "#6E6E73", "#0071E3"],
+        notes: "大留白 + 顶部4段极简进度条 + 0.8s数字滚动开场 + 丝滑弹簧缓动，彻底摆脱土味感。",
+        cmd: "本次作品请使用我风格库中的【Apple 极简科技感口播皮肤】（底色#F5F5F7、深炭字#1D1D1F、单强调蓝#0071E3、大留白+顶部进度条+丝滑弹簧缓动）。"
+      },
+      {
+        id: "warm-editorial-zine",
+        name: "暖米白杂志手账拼贴皮肤",
+        vibe: "文艺、高级、凸显12年美术生审美温度（一页枝鸥 × 李叙Lorn）",
+        bestFor: ["抖音/小红书高点击封面", "生活方式Vlog", "品牌故事海报", "高端详情页"],
+        colors: ["#F7F4EE", "#FFFDFA", "#23221F", "#6E6A61", "#4E6756"],
+        notes: "暖米白纸质底色 + 撕纸感小图拼贴 + 大号半透明英文衬底 + 克制宋体标题。",
+        cmd: "本次作品请使用我风格库中的【暖米白杂志手账拼贴皮肤】（暖纸底#F7F4EE、森系绿强调#4E6756、撕纸拼贴感与杂志大英文衬底）。"
+      },
+      {
+        id: "fuji-forest-film",
+        name: "低饱和富士森系胶片皮肤",
+        vibe: "电影呼吸感、松弛自然、高级去数码味（ahua × 大疆直出）",
+        bestFor: ["户外爬山/露营Vlog", "亲子自然记录", "旅行短片", "自然风摄影"],
+        colors: ["#2B342D", "#4E6756", "#A9B2A6", "#E9E4D8", "#C98D63"],
+        notes: "饱和-10 / 高光-18 / 阴影+15 / 褪色+10 / 颗粒+15，极简无黑框中韩双语字幕。",
+        cmd: "本次作品请使用我风格库中的【低饱和富士森系胶片皮肤】（暗部微抬灰、轻胶片颗粒、60%呼吸留白、极简无黑框双语字幕）。"
+      },
+      {
+        id: "dark-cyber-data",
+        name: "暗黑高对比科技数据流皮肤",
+        vibe: "强视觉冲击、极客质感、高信息密度（SuperCC × 明朗指北 × 阿语）",
+        bestFor: ["数据拆解短视频", "高转化避坑清单", "数码产品展示", "高对比海报"],
+        colors: ["#0D0F14", "#171B24", "#8C95A6", "#F5F7FA", "#F5B73B"],
+        notes: "黑曜石暗底 + 琥珀金强调数字 + 放大镜/扫描线微标注，前3秒锁住眼球。",
+        cmd: "本次作品请使用我风格库中的【暗黑高对比科技数据流皮肤】（暗底#0D0F14、白字+琥珀金强调#F5B73B、微点阵网格+锐利数据卡片）。"
+      },
+      {
+        id: "artist-paper-sketch",
+        name: "美术生白纸手绘笔记皮肤",
+        vibe: "亲切直观、极高收藏率、唤醒12年美术生符号（嗯噼嘻 × 六叔）",
+        bestFor: ["路线攻略/避坑地图", "机制图解", "食谱/配方卡片", "步骤教学"],
+        colors: ["#FDFBF7", "#FFFFFF", "#1F1E1C", "#706B63", "#C85A32"],
+        notes: "白纸底 + 细腻钢笔线稿插画 + 砖红马克笔圈注与虚线箭头（一笔画生长动效）。",
+        cmd: "本次作品请使用我风格库中的【美术生白纸手绘笔记皮肤】（纸底#FDFBF7、线稿路径一笔画生长、砖红马克笔圈注#C85A32）。"
+      },
+      {
+        id: "korean-indie-soft",
+        name: "韩系清透清新商业皮肤",
+        vibe: "明亮通透、高信赖感与高转化（Coupang详情页 & 韩系亲子日常）",
+        bestFor: ["Coupang 韩国站详情页", "韩系好物种草", "母婴/家居视觉", "清新海报"],
+        colors: ["#FAF9F7", "#FFFFFF", "#222222", "#7A7772", "#E87A5D"],
+        notes: "高明度柔和自然光 + 圆润留白卖点卡 + 优雅中韩双语混排。",
+        cmd: "本次作品请使用我风格库中的【韩系清透清新商业皮肤】（象牙白底#FAF9F7、暖珊瑚强调#E87A5D、明亮通透自然光与精致双语排版）。"
+      }
+    ];
+
+    const WIREFRAMES = [
+      {
+        id: "WF-01",
+        name: "45s 科技感/设计感强钩子口播白模",
+        scene: "个人IP定调 / 观点输出 / 高密度干货（复刻 riverisbuilding × 恐龙哥）",
+        stages: [
+          ["0–3s", "全屏强视觉钩子 + 0.8s数字滚动开场 + 顶部4段进度条"],
+          ["3–12s", "人物缩至左下角圆形头像章，70%主画幅弹高清证据卡片"],
+          ["12–28s", "分屏对比 / 编号步骤堆入 + 手绘圈注（每点≤6秒）"],
+          ["28–38s", "切回自然光高清半身 + 极简金句引文（不压人脸）"],
+          ["38–45s", "极缓拉镜 + 评论互动钩子收尾"]
+        ],
+        cards: "impact-open-title · host-shrink-to-chip · numbered-step-stack · quote-bracket-pull"
+      },
+      {
+        id: "WF-02",
+        name: "55s 高收藏清单攻略白模",
+        scene: "城市徒步 / 遛娃实测 / 探店避坑（复刻 森小7 × 明朗指北 × 嗯噼嘻）",
+        stages: [
+          ["0–3.5s", "绝美高清实景 + 原声高光 + 中央编号滚动（NO.01）"],
+          ["3.5–18s", "慢(3s大远景) → 快(1s×5细节蒙太奇) 呼吸波浪"],
+          ["18–35s", "独家记忆点特写 + 极简引线标注 + 极简双语字幕"],
+          ["35–48s", "白纸手绘路线图 / 5步避坑清单卡（拉爆收藏率）"],
+          ["48–55s", "治愈背影 + 评论区扣关键词领清单/地图"]
+        ],
+        cards: "count-badge-title · filmstrip-conveyor · callout-line-label · map-route-pin · pencil-sketch-draw"
+      },
+      {
+        id: "WF-03",
+        name: "35s 电影呼吸感情绪短片白模",
+        scene: "美术生日常 / 品牌态度片 / 治愈大片（复刻 ahua × 一页枝鸥）",
+        stages: [
+          ["0–4s", "35mm胶片画框 / 四角取景框 + 真实环境音入戏"],
+          ["4–22s", "60%音乐与风声留白 + 40%克制散文旁白（光影构图）"],
+          ["22–35s", "逆光背影 + 居中逐字升起极简金句 + 音乐渐弱"]
+        ],
+        cards: "corner-bracket-frame · rack-focus-pair · slow-pull-reveal · per-character-rise"
+      },
+      {
+        id: "WF-04",
+        name: "40s 前后对比/测评冲击白模",
+        scene: "大疆调色对比 / 产品实测 / 设计改版（复刻 阿旭Bryson）",
+        stages: [
+          ["0–3s", "中线左右滑动分屏对比（Before vs After），0废话亮结果"],
+          ["3–25s", "局部圆形放大镜 + 红圈划线标注 3 处肉眼细节差异"],
+          ["25–40s", "趋势数字卡弹出 + 一句话选购/执行结论"]
+        ],
+        cards: "split-compare-slider · magnifier-detail · scribble-annotation · metric-with-sparkline"
+      },
+      {
+        id: "WF-05",
+        name: "跨场景平面/电商详情页/封面 4 层白模",
+        scene: "Coupang详情页首屏 / 抖音小红书封面 / PPT首页 / 品牌海报",
+        stages: [
+          ["底层 Canvas", "100%画幅情绪材质底（从504图鉴选胶片/印刷/纸质/暗黑）"],
+          ["主体 Hero", "占45%–55%核心视觉重心，四周强制留白 ≥20%"],
+          ["文字层级", "严控 3 档字号：主标题(≤8字) + 1句卖点 + 极小胶囊角标"],
+          ["点睛 Accent", "全图仅用 1 个强调色 + 1 枚细节小画中画或手绘箭头"]
+        ],
+        cards: "不限视频，直接发图+需求即可按此白模出图/出HTML"
+      }
+    ];
+
+    const GLOSSARY = [
+      ["Skill（技能包）", "类比：给助理写的《岗位 SOP 手册》", "规定 AI 拿到素材后先干嘛、调用什么工具、遵守什么红线。你的 meizi-creative-studio 就是一个专属总指挥 Skill。"],
+      ["Plugin（插件）", "类比：打包好的「完整专业部门」", "把相关的 Skill、规则和工具打成一个开关包。你的专属系统已封装为全局插件 meizi-creative-os，开新对话自动上岗。"],
+      ["Rules（全局规则）", "类比：贴在工作室墙上的《永不可违背的家规》", "每次开新对话 AI 必须无条件遵守的铁律（如：主号严禁混发 AI 代码教程、先给白模再渲染）。"],
+      ["MCP", "类比：AI 的「USB 外接机械手」", "让 AI 不止会聊天，还能伸手去操作外部软件（比如直接操作 Chrome 浏览器、Figma、数据库或剪辑工具）。"],
+      ["Workflow（工作流）", "类比：电影制片厂的「标准流水线」", "把选风格 → 定白模 → 语音打时间轴 → 匹配动效源码 → 渲染成片串成自动闭环。"],
+      ["ME.md（个人档案）", "类比：你的《个人简历 + 审美偏好说明书》", "解决换 AI 就失忆的问题。写清你的身份、审美、设备与雷区，任何 AI 读完 1 秒变贴身搭档。"],
+      ["GitHub", "类比：带时光机的云端超级网盘 + 免费个人官网", "用来永久同步你的 ME.md、504 视觉图鉴、风格库和 Skill；开启 GitHub Pages 后免费变成随时可打开的专属网址。"],
+      ["Obsidian", "类比：本地「超级双链手账本 / 第二大脑」", "免费管理所有本地 .md 笔记，直接读写你的文件夹，和 GitHub、Antigravity 无缝互通。"],
+      ["视觉图鉴（Atlas）", "类比：美术生的「高清分类参考画册」", "把 504 款跨年代视觉工艺整理成可对比的网页，选好直接喂给 AI，彻底告别“我要高级感”这种模糊沟通。"],
+      ["白模（Wireframe）", "类比：上色前的「铅笔素描稿 / 建筑灰模」", "先不花时间精修材质，只用色块定死每几秒放什么、字在哪、人在哪。点头后再上色加动效，零返工！"],
+      ["蒙皮（Skinning）", "类比：给同一个骨架换不同风格的「高定礼服」", "保留顶级动效丝滑的运动节奏，把配色、字体、圆角和材质一键换成你挑好的风格库皮肤。"],
+      ["Remotion", "类比：「用代码写出来的剪映 / AE」", "因为 AI 极擅长写代码，用 Remotion 可精准把字级时间戳、Apple 级缓动和图表做成高清可编辑成片（你本机已装好）。"],
+      ["HyperFrames", "类比：「把网页直接变成电影级视频的引擎」", "网页能做出的杂志排版、3D、粒子、滤镜都能渲染成视频，自带 450+ 现成视觉组件（你本机已装好）。"],
+      ["Vibe Coding / Harness", "类比：「用大白话当导演 + 防翻车安全护栏」", "你只管用自然语言提审美和方向，让 AI 写代码实现；Harness 是让 AI 干活稳定、自动验收的工程护栏。"]
+    ];
+
+    const ATLAS_RAW = window.MEIZI_ATLAS_DATA || { items: [], decades: [], chapters: [] };
+    const MOTION_RAW = window.MEIZI_MOTION_DATA || { cards: [] };
+
+    let activeScenario = SCENARIOS[0];
+    let selectedEra = "all";
+    let favOnly = false;
+    let filteredItems = [];
+    let visibleCount = 48;
+    let compareSlugs = [];
+    let favSlugs = new Set(JSON.parse(localStorage.getItem("meizi_atlas_favs") || "[]"));
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function copyStr(text) {
+      navigator.clipboard.writeText(text).then(() => showToast("已复制给 AI 的精准指令 ✓"));
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buildScenarioBar() {
+      const box = document.getElementById("scenarioPills");
+      box.innerHTML = SCENARIOS.map((s, i) =>
+        `<button class="pill ${i===0?'active':''}" onclick="selectScenario('${s.id}', this)">${s.label}</button>`
+      ).join("");
+    }
+
+    function selectScenario(id, btn) {
+      activeScenario = SCENARIOS.find(s => s.id === id) || SCENARIOS[0];
+      document.querySelectorAll("#scenarioPills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      showToast("已切换工作场景：" + activeScenario.label);
+    }
+
+    function initAtlasFilters() {
+      // Style select
+      const styleCounts = {};
+      ATLAS_RAW.items.forEach(it => {
+        styleCounts[it.styleCn] = (styleCounts[it.styleCn] || 0) + 1;
+      });
+      const styleSel = document.getElementById("styleSelect");
+      Object.entries(styleCounts)
+        .sort((a, b) => b[1] - a[1])
+        .forEach(([st, cnt]) => {
+          const opt = document.createElement("option");
+          opt.value = st;
+          opt.textContent = `${st} (${cnt})`;
+          styleSel.appendChild(opt);
+        });
+
+      // Era strip
+      const eras = ["all", ...(ATLAS_RAW.decades || []), ...(ATLAS_RAW.chapters || []).map(c => `${String(c.chapter).padStart(2,'0')} ${c.name}`)];
+      const strip = document.getElementById("eraStrip");
+      strip.innerHTML = eras.map(era => {
+        const label = era === "all" ? "全部年代 & AI章节 (504)" : era;
+        return `<button class="era-chip ${era==='all'?'active':''}" onclick="selectEra('${era.replace(/'/g,"\\'")}', this)">${label}</button>`;
+      }).join("");
+    }
+
+    function selectEra(era, btn) {
+      selectedEra = era;
+      document.querySelectorAll(".era-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      applyFilters();
+    }
+
+    function toggleFavOnly() {
+      favOnly = !favOnly;
+      const btn = document.getElementById("favOnlyBtn");
+      btn.classList.toggle("btn-primary", favOnly);
+      applyFilters();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("kindSelect").value = "all";
+      document.getElementById("styleSelect").value = "all";
+      selectedEra = "all";
+      favOnly = false;
+      document.getElementById("favOnlyBtn").classList.remove("btn-primary");
+      document.querySelectorAll(".era-chip").forEach((c, idx) => c.classList.toggle("active", idx === 0));
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const kind = document.getElementById("kindSelect").value;
+      const style = document.getElementById("styleSelect").value;
+
+      filteredItems = ATLAS_RAW.items.filter(it => {
+        if (kind !== "all" && it.kind !== kind) return false;
+        if (style !== "all" && it.styleCn !== style) return false;
+        if (selectedEra !== "all" && it.era !== selectedEra) return false;
+        if (favOnly && !favSlugs.has(it.slug)) return false;
+        if (q) {
+          const hay = `${it.title} ${it.slug} ${it.era} ${it.styleCn} ${it.dating} ${it.identify} ${it.principle} ${(it.recommendedScenes||[]).join(" ")}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      visibleCount = 48;
+      renderAtlasGrid();
+    }
+
+    function buildApplyPrompt(it) {
+      return `【应用视觉图鉴风格】\n工作场景：${activeScenario.label}\n目标风格：${it.title}（${it.era}｜${it.styleCn}）\n视觉识别特征：${it.identify || it.dating}\n官方提示词参考：${it.prompt || "(参考其成像原理与材质质感)"}\n执行要求：${activeScenario.instruction}，并先给我一版「白模」结构确认后再出成品。`;
+    }
+
+    function renderAtlasGrid() {
+      document.getElementById("atlasStats").innerHTML =
+        `当前筛选共 <strong>${filteredItems.length}</strong> / ${ATLAS_RAW.total || ATLAS_RAW.items.length} 款视觉效果（历史 ${ATLAS_RAW.historical||0} + AI机器 ${ATLAS_RAW.digital||0}）｜已收藏 ★ ${favSlugs.size}`;
+
+      const slice = filteredItems.slice(0, visibleCount);
+      const grid = document.getElementById("atlasGrid");
+      if (!slice.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:50px;color:var(--muted);">没有找到匹配的视觉效果，试试切换筛选条件或点击「重置筛选」。</div>`;
+        document.getElementById("loadMoreWrap").innerHTML = "";
+        return;
+      }
+
+      grid.innerHTML = slice.map(it => {
+        const isComp = compareSlugs.includes(it.slug);
+        const isFav = favSlugs.has(it.slug);
+        const imgSrc = it.localImage || it.image;
+        return `
+          <article class="fx-card ${isComp ? 'selected' : ''}">
+            <div class="fx-thumb" onclick="openDetail('${it.slug}')">
+              <img src="${imgSrc}" alt="${it.title}" loading="lazy" />
+              <span class="fx-badge-era">${it.era}</span>
+              <button class="fx-fav-btn" title="收藏" onclick="event.stopPropagation(); toggleFav('${it.slug}')">${isFav ? '★' : '☆'}</button>
+            </div>
+            <div class="fx-body">
+              <span class="fx-style-tag">${it.styleCn}</span>
+              <h3 class="fx-title" onclick="openDetail('${it.slug}')">${it.title}</h3>
+              <p class="fx-desc">${it.identify || it.dating || it.principle || ''}</p>
+              <div class="fx-actions">
+                <button class="btn ${isComp ? 'btn-primary' : ''}" onclick="toggleCompare('${it.slug}')">${isComp ? '✓ 已选对比' : '+ 对比'}</button>
+                <button class="btn" onclick="openDetail('${it.slug}')">详情/Prompt</button>
+                <button class="btn btn-dark" style="margin-left:auto;" onclick="copyItemApply('${it.slug}')">复制给AI</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const moreWrap = document.getElementById("loadMoreWrap");
+      if (visibleCount < filteredItems.length) {
+        moreWrap.innerHTML = `
+          <button class="btn btn-dark" style="padding:10px 22px;font-size:13.5px;" onclick="visibleCount += 60; renderAtlasGrid();">加载更多（还有 ${filteredItems.length - visibleCount} 款）</button>
+          <button class="btn" style="padding:10px 18px;font-size:13.5px;" onclick="visibleCount = filteredItems.length; renderAtlasGrid();">一次性显示全部 ${filteredItems.length} 款</button>
+        `;
+      } else {
+        moreWrap.innerHTML = `<span style="font-size:12.5px;color:var(--muted);">已显示全部 ${filteredItems.length} 款</span>`;
+      }
+    }
+
+    function toggleFav(slug) {
+      if (favSlugs.has(slug)) favSlugs.delete(slug);
+      else favSlugs.add(slug);
+      localStorage.setItem("meizi_atlas_favs", JSON.stringify([...favSlugs]));
+      renderAtlasGrid();
+    }
+
+    function copyItemApply(slug) {
+      const it = ATLAS_RAW.items.find(x => x.slug === slug);
+      if (it) copyStr(buildApplyPrompt(it));
+    }
+
+    function toggleCompare(slug) {
+      const idx = compareSlugs.indexOf(slug);
+      if (idx >= 0) {
+        compareSlugs.splice(idx, 1);
+      } else {
+        if (compareSlugs.length >= 4) {
+          showToast("同屏最多对比 4 款，请先移出 1 款");
+          return;
+        }
+        compareSlugs.push(slug);
+      }
+      updateCompareTray();
+      renderAtlasGrid();
+    }
+
+    function clearCompare() {
+      compareSlugs = [];
+      updateCompareTray();
+      renderAtlasGrid();
+    }
+
+    function updateCompareTray() {
+      const tray = document.getElementById("compareTray");
+      document.getElementById("compareCount").textContent = compareSlugs.length;
+      tray.classList.toggle("show", compareSlugs.length > 0);
+      document.getElementById("compareChips").innerHTML = compareSlugs.map(slug => {
+        const it = ATLAS_RAW.items.find(x => x.slug === slug);
+        return `<span class="compare-chip">${it ? it.title : slug} (${it ? it.era : ''}) <button onclick="toggleCompare('${slug}')">×</button></span>`;
+      }).join("");
+    }
+
+    function openDetail(slug) {
+      const it = ATLAS_RAW.items.find(x => x.slug === slug);
+      if (!it) return;
+      const galleryHtml = (it.gallery && it.gallery.length)
+        ? `<div class="gallery-strip">${[it.image, ...it.gallery].filter(Boolean).slice(0, 4).map(u => `<img src="${u}" onclick="document.getElementById('detailMainImg').src='${u}'" />`).join("")}</div>`
+        : "";
+      document.getElementById("modalContent").innerHTML = `
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+          <span class="fx-style-tag">${it.styleCn}</span>
+          <span style="font-size:12.5px;color:var(--muted);">${it.era} · ${it.dating || it.period}</span>
+        </div>
+        <h2 style="margin:0 0 12px;font-size:26px;font-family:Georgia,serif;">${it.title}</h2>
+        <div class="detail-grid">
+          <div>
+            <img id="detailMainImg" class="detail-main-img" src="${it.localImage || it.image}" alt="${it.title}" />
+            ${galleryHtml}
+            <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="copyItemApply('${it.slug}')">📋 复制【${activeScenario.label}】应用指令给 AI</button>
+              <button class="btn" onclick="toggleCompare('${it.slug}'); closeModal();">${compareSlugs.includes(it.slug) ? '移出对比' : '+ 加入横向对比台'}</button>
+              <a class="btn" href="${it.articleUrl}" target="_blank" style="text-decoration:none;">查看原站完整考据 ↗</a>
+            </div>
+          </div>
+          <div>
+            ${it.identify ? `<h4 style="margin:0 0 4px;">👁️ 视觉识别特征（Identify）</h4><p style="margin:0 0 12px;font-size:13.5px;">${it.identify}</p>` : ''}
+            ${it.principle ? `<h4 style="margin:0 0 4px;">⚙️ 成像原理（Principle）</h4><p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">${it.principle}</p>` : ''}
+            ${it.example ? `<h4 style="margin:0 0 4px;">🏛️ 经典代表作</h4><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${it.example}</p>` : ''}
+            ${it.funFact ? `<h4 style="margin:0 0 4px;">💡 趣闻</h4><p style="margin:0 0 12px;font-size:13px;color:var(--muted);">${it.funFact}</p>` : ''}
+            <h4 style="margin:0 0 4px;">✨ 官方 AI 转换提示词（Prompt）</h4>
+            <div class="prompt-box">${it.prompt || '（该词条无固定短句 Prompt，可点击左侧按钮直接基于成像原理让 AI 生成适配提示词）'}</div>
+            ${it.prompt ? `<button class="btn" onclick="copyStr(${JSON.stringify(it.prompt)})">仅复制英文 Prompt</button>` : ''}
+          </div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function openCompareModal() {
+      if (compareSlugs.length < 2) {
+        showToast("请至少选择 2 款风格进行横向对比");
+        return;
+      }
+      const list = compareSlugs.map(s => ATLAS_RAW.items.find(x => x.slug === s)).filter(Boolean);
+      const comboPrompt = `【跨年代/款式视觉对比与融合应用】\n当前工作场景：${activeScenario.label}\n我从 504 视觉图鉴里横向对比了以下 ${list.length} 款风格：\n` +
+        list.map((it, i) => `${i+1}. ${it.title}（${it.era}｜${it.styleCn}）：${it.identify || it.dating}`).join("\n") +
+        `\n请帮我分析它们在「${activeScenario.label}」里的优劣差异，给出 1 套融合方案（或推荐最佳单选），先出白模结构确认后再执行！`;
+
+      document.getElementById("modalContent").innerHTML = `
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2 style="margin:0 0 6px;font-size:22px;">⚖️ 跨年代 × 款式同屏横向对比（${list.length} 款）</h2>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">当前应用场景：<strong>${activeScenario.label}</strong></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="btn btn-primary" onclick='copyStr(${JSON.stringify(comboPrompt)})'>✨ 一键复制「多款对比/融合指令」发给 AI</button>
+          <button class="btn" onclick="clearCompare(); closeModal();">清空对比列表</button>
+        </div>
+        <div class="compare-grid">
+          ${list.map(it => `
+            <div class="compare-col">
+              <img src="${it.localImage || it.image}" alt="${it.title}" />
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="fx-style-tag">${it.styleCn}</span>
+                <strong style="font-size:12px;">${it.era}</strong>
+              </div>
+              <h3 style="margin:2px 0;font-size:16px;">${it.title}</h3>
+              <div style="font-size:12px;color:var(--muted);"><strong>识别特征：</strong>${it.identify || it.dating || '—'}</div>
+              <div style="font-size:12px;color:var(--muted);"><strong>原理：</strong>${it.principle || '—'}</div>
+              <button class="btn btn-dark" style="margin-top:auto;" onclick="copyItemApply('${it.slug}')">单选应用这一款</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function renderKits() {
+      document.getElementById("kitsGrid").innerHTML = STYLE_KITS.map(k => `
+        <article class="kit-card">
+          <h3 style="margin:0;font-size:18px;">${k.name}</h3>
+          <div style="font-size:13px;color:var(--muted);">${k.vibe}</div>
+          <div class="swatches">
+            ${k.colors.map(c => `<div class="swatch" style="background:${c};color:${c==='#FFFFFF'||c==='#F5F5F7'||c==='#F7F4EE'||c==='#FFFDFA'||c==='#FDFBF7'||c==='#FAF9F7'||c==='#E9E4D8'?'#222':'#fff'};" onclick="copyStr('${c}')" title="点击复制色值">${c}</div>`).join("")}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            ${k.bestFor.map(t => `<span class="fx-style-tag">${t}</span>`).join("")}
+          </div>
+          <p style="margin:0;font-size:13px;color:#3E3C37;">${k.notes}</p>
+          <button class="btn btn-primary" style="margin-top:auto;" onclick='copyStr(${JSON.stringify(k.cmd)})'>📋 复制风格「蒙皮指令」给 AI</button>
+        </article>
+      `).join("");
+    }
+
+    function renderWireframes() {
+      document.getElementById("wfGrid").innerHTML = WIREFRAMES.map(w => `
+        <article class="kit-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="fx-style-tag">${w.id}</span>
+            <span style="font-size:11.5px;color:var(--muted);">先确认白模再上色渲染</span>
+          </div>
+          <h3 style="margin:0;font-size:17.5px;">${w.name}</h3>
+          <div style="font-size:12.5px;color:var(--muted);">${w.scene}</div>
+          <div class="wf-canvas">
+            <div class="wf-bar">${w.stages.map((_,i)=>`<span class="${i===0?'on':''}"></span>`).join("")}</div>
+            ${w.stages.map(([t, d]) => `<div class="wf-stage"><span class="wf-time">${t}</span><span style="flex:1;color:#333;">${d}</span></div>`).join("")}
+          </div>
+          <div style="font-size:12px;color:var(--muted);"><strong>匹配本机动效卡：</strong><code>${w.cards}</code></div>
+          <button class="btn btn-dark" style="margin-top:auto;" onclick='copyStr(${JSON.stringify("请使用我白模库中的【" + w.id + " " + w.name + "】给我搭这期内容的白模分镜，先确认结构再按我选的风格蒙皮渲染！")})'>📐 复制召唤这套白模</button>
+        </article>
+      `).join("");
+    }
+
+    function renderMotion() {
+      const q = document.getElementById("motionSearch").value.trim().toLowerCase();
+      const cat = document.getElementById("motionCat").value;
+      const eng = document.getElementById("motionEnergy").value;
+      const list = (MOTION_RAW.cards || []).filter(c => {
+        if (cat !== "all" && c.category !== cat) return false;
+        if (eng !== "all" && c.energy !== eng) return false;
+        if (q && !`${c.slug} ${c.nameCn} ${c.category} ${c.desc}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("motionStats").innerHTML =
+        `当前显示 <strong>${list.length}</strong> / ${MOTION_RAW.talkcraftCount || (MOTION_RAW.cards||[]).length} 张本机已装 Remotion 真实动效源码卡`;
+      document.getElementById("motionGrid").innerHTML = list.map(c => `
+        <article class="motion-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="fx-style-tag">${c.category}</span>
+            <span style="font-size:11px;color:var(--muted);">${c.priority} · ${c.energy}能量</span>
+          </div>
+          <h3 style="margin:0;font-size:15.5px;">${c.nameCn}</h3>
+          <div class="motion-demo"><span class="motion-dot"></span><code>${c.slug}</code></div>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);flex:1;">${c.desc}</p>
+          <button class="btn btn-primary" onclick='copyStr(${JSON.stringify("请复用我本机 video-talkcraft 动效库里的真实组件 `" + c.slug + "`（" + c.nameCn + "），并按我选定的视觉风格进行蒙皮！")})'>⚡ 复制动效召唤词</button>
+        </article>
+      `).join("");
+    }
+
+    function renderGlossary() {
+      document.getElementById("glossaryGrid").innerHTML = GLOSSARY.map(([t, a, d]) => `
+        <article class="term-card">
+          <h3>${t}</h3>
+          <div class="term-analogy">${a}</div>
+          <p>${d}</p>
+        </article>
+      `).join("");
+    }
+
+    // Boot
+    buildScenarioBar();
+    initAtlasFilters();
+    applyFilters();
+    renderKits();
+    renderWireframes();
+    renderMotion();
+    renderGlossary();
+  </script>
+</body>
+</html>
