@@ -2,5 +2,23 @@
 __pycache__/
 *.pyc
 node_modules/
-# 离线图片包体积较大，默认不提交进 Git（HTML 会自动直连官方高速 WebP，离线备份留在本地即可）
+.venv/
+# 大体积原始素材与本地离线图片不推入 Git 仓库，避免仓库膨胀
 assets/atlas_images/
+00_inbox_raw/*.mp4
+00_inbox_raw/*.MP4
+00_inbox_raw/*.mov
+00_inbox_raw/*.MOV
+00_inbox_raw/*.lrf
+00_inbox_raw/*.LRF
+00_inbox_raw/*.wav
+00_inbox_raw/*.mp3
+00_inbox_raw/**/*.mp4
+00_inbox_raw/**/*.MP4
+00_inbox_raw/**/*.mov
+00_inbox_raw/**/*.MOV
+00_inbox_raw/**/*.lrf
+00_inbox_raw/**/*.LRF
+01_projects/**/*.mp4
+01_projects/**/*.mov
+01_projects/**/*.wav
