@@ -662,6 +662,100 @@
       transition: opacity .2s;
     }
     .toast.show { opacity: 1; }
+
+    /* Style Remix Studio */
+    .remix-box {
+      background: linear-gradient(135deg, #FFFDFA 0%, #F4EFE4 100%);
+      border: 1.5px solid #D7CEBE;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .remix-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .remix-head h3 { margin: 0; font-size: 17px; }
+    .remix-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 14px;
+    }
+    .remix-pill {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .remix-pill:hover { border-color: var(--accent); }
+    .remix-pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .remix-pill.fp.active {
+      background: var(--warm);
+      border-color: var(--warm);
+      color: #fff;
+    }
+    .remix-output {
+      background: #1B1D22;
+      color: #EFECE6;
+      border-radius: 10px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    /* Motion Prompt 264 Cards */
+    .mp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .mp-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .mp-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #F6F3EC;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .mp-prompt {
+      background: var(--soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #2E2C28;
+    }
   </style>
 </head>
 <body>
@@ -671,15 +765,16 @@
         <div class="brand-mark">M</div>
         <div>
           <h1>Meizi Creative OS</h1>
-          <small>全场景视觉图鉴（504款）· 风格库 · 白模 · 动效 · AI 词典</small>
+          <small>504视觉图鉴 · 264运镜光影词典 · 风格混搭 · 白模 · 动效 · AI 词典</small>
         </div>
       </div>
       <nav class="nav-tabs">
         <button class="nav-tab active" onclick="switchTab('atlas', this)">🎨 504视觉图鉴</button>
-        <button class="nav-tab" onclick="switchTab('kits', this)">✨ 我的风格库 (6)</button>
-        <button class="nav-tab" onclick="switchTab('wireframes', this)">📐 白模骨架库 (5)</button>
+        <button class="nav-tab" onclick="switchTab('motionprompt', this)">🎥 264运镜光影</button>
+        <button class="nav-tab" onclick="switchTab('kits', this)">✨ 风格库 & 混搭 (6)</button>
+        <button class="nav-tab" onclick="switchTab('wireframes', this)">📐 白模骨架库 (6)</button>
         <button class="nav-tab" onclick="switchTab('motion', this)">⚡ 动效小动画库</button>
-        <button class="nav-tab" onclick="switchTab('glossary', this)">📖 陌生词典 & GitHub</button>
+        <button class="nav-tab" onclick="switchTab('glossary', this)">📖 词典 & GitHub</button>
       </nav>
     </div>
   </header>
@@ -722,11 +817,50 @@
       <div class="load-more-wrap" id="loadMoreWrap"></div>
     </section>
 
-    <!-- TAB 2: Personal Style Kits -->
+    <!-- TAB 1.5: 264 Motion Prompt Camera/Lighting/Physics Dictionary -->
+    <section id="tab-motionprompt" class="panel">
+      <div class="section-head">
+        <h2>264 种电影运镜 · 光影布光 · 物理动效专业词典（官方简体中文版）</h2>
+        <p>整合 MIT 开源项目 <code>showheyohtaki/motion-prompt</code> 全部 11 套专业术语。告别大白话跟 AI 瞎比划——点选专业名词，直看动态示范，一键复制精准导演级指令（短视频运镜、AI 生图布光、Remotion 物理缓动、PPT 图表全通用）！</p>
+      </div>
+      <div class="controls">
+        <div class="controls-row">
+          <input id="mpSearch" class="search-input" type="text" placeholder="搜索 264 个专业词（如：滑动变焦、轮廓光、过冲、焦点转移、Dolly、Rim Light、折线图…）" oninput="renderMotionPrompt()" />
+          <select id="mpGroup" class="select-box" onchange="renderMotionPrompt()">
+            <option value="all">全部 6 大专业领域 (264)</option>
+            <option value="运镜">🎥 电影运镜与转场 (48)</option>
+            <option value="光影">💡 摄影光影与布光打法 (24)</option>
+            <option value="动效">⚡ 物理与动态图形动效 (48)</option>
+            <option value="图表">📊 商业图表与信息图解 (24)</option>
+            <option value="艺术风">🎨 生图视觉艺术风格 (24)</option>
+            <option value="网页与UI">🖥️ 界面交互与网页特效 (96)</option>
+          </select>
+          <a class="btn btn-dark" href="https://showheyohtaki.github.io/motion-prompt/" target="_blank" style="text-decoration:none;">打开原站全套动效画廊 ↗</a>
+        </div>
+      </div>
+      <div class="stats-line">
+        <span id="mpStats">加载 264 专业词典中…</span>
+        <span>💡 提示：先在「504视觉图鉴」顶部切换工作场景，这里复制的指令也会自动适配当前场景！</span>
+      </div>
+      <div class="mp-grid" id="mpGrid"></div>
+    </section>
+
+    <!-- TAB 2: Personal Style Kits + Remix Engine -->
     <section id="tab-kits" class="panel">
       <div class="section-head">
-        <h2>梅子私藏跨场景风格库（6 套高转化皮肤）</h2>
-        <p>不局限任何单一工作场景：无论你是做科技感短视频口播、户外 Vlog、Coupang 电商详情页、小红书封面还是 PPT 提案，挑一套皮肤即可直接让 AI 整套「蒙皮」应用。</p>
+        <h2>梅子私藏跨场景风格库（6 套皮肤 + 风格两两混搭裂变器）</h2>
+        <p>单套皮肤已经够好用，但把 <strong>2–3 套基础皮肤两两混搭 + 叠加你的个人指纹</strong>，就能裂变出全网绝不撞款的「梅子♣️专属视觉」！（灵感吸收自一页枝鸥风格裂变法）</p>
+      </div>
+      <div class="remix-box">
+        <div class="remix-head">
+          <h3>🧬 梅子专属「风格两两混搭 + 个人指纹」裂变配方器</h3>
+          <button class="btn btn-primary" onclick="copyRemixPrompt()">📋 一键复制专属混搭蒙皮指令</button>
+        </div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600;">第 1 步：点选 2–3 套基础风格进行混搭（可任意组合，裂变 15+ 种独特皮肤）：</div>
+        <div class="remix-pills" id="remixKitPills"></div>
+        <div style="font-size:12px;color:var(--muted);font-weight:600;">第 2 步：叠加「梅子个人指纹」（让别人一眼认出是你的作品）：</div>
+        <div class="remix-pills" id="remixFpPills"></div>
+        <div class="remix-output" id="remixOutput"></div>
       </div>
       <div class="kits-grid" id="kitsGrid"></div>
     </section>
@@ -816,6 +950,7 @@ git push -u origin main</div>
 
   <script src="./data/atlas_504.js"></script>
   <script src="./data/motion_library.js"></script>
+  <script src="./data/motion_prompt_264.js"></script>
   <script>
     const SCENARIOS = [
       { id: "any", label: "🌐 通用全场景", instruction: "请参考该视觉风格的核心质感、构图与色彩逻辑，应用到我当前的设计/创作任务中" },
@@ -943,6 +1078,18 @@ git push -u origin main</div>
           ["点睛 Accent", "全图仅用 1 个强调色 + 1 枚细节小画中画或手绘箭头"]
         ],
         cards: "不限视频，直接发图+需求即可按此白模出图/出HTML"
+      },
+      {
+        id: "WF-06",
+        name: "30s 美术生手绘活化 & 山野 3D 悬浮相框白模",
+        scene: "12年美术生实拍破第四面墙 / 广州山野徒步高光 / 产品创意片（吸收自 Vibe Motion）",
+        stages: [
+          ["0–3s", "实拍手在白纸/素描本画极简线条，落笔瞬间线条变活跃出纸面"],
+          ["3–18s", "切入广州山野实拍行走镜头，四周缓推浮现 3–4 张 3D 悬浮记忆相片卡"],
+          ["18–26s", "卡片聚拢翻面展开为暖米白路线/感悟卡 + 极简无黑框中韩双语字幕"],
+          ["26–30s", "镜头自然拉远合上素描本 + 轻柔风声与评论钩子收尾"]
+        ],
+        cards: "pencil-sketch-draw · media-pop-in · map-route-pin · 运镜词典 #013/#027/#033 · sfx_search.py"
       }
     ];
 
@@ -960,11 +1107,25 @@ git push -u origin main</div>
       ["蒙皮（Skinning）", "类比：给同一个骨架换不同风格的「高定礼服」", "保留顶级动效丝滑的运动节奏，把配色、字体、圆角和材质一键换成你挑好的风格库皮肤。"],
       ["Remotion", "类比：「用代码写出来的剪映 / AE」", "因为 AI 极擅长写代码，用 Remotion 可精准把字级时间戳、Apple 级缓动和图表做成高清可编辑成片（你本机已装好）。"],
       ["HyperFrames", "类比：「把网页直接变成电影级视频的引擎」", "网页能做出的杂志排版、3D、粒子、滤镜都能渲染成视频，自带 450+ 现成视觉组件（你本机已装好）。"],
-      ["Vibe Coding / Harness", "类比：「用大白话当导演 + 防翻车安全护栏」", "你只管用自然语言提审美和方向，让 AI 写代码实现；Harness 是让 AI 干活稳定、自动验收的工程护栏。"]
+      ["Vibe Coding / Harness", "类比：「用大白话当导演 + 防翻车安全护栏」", "你只管用自然语言提审美和方向，让 AI 写代码实现；Harness 是让 AI 干活稳定、自动验收的工程护栏。"],
+      ["Motion Prompt（264 专业视觉词典）", "类比：导演和摄影指导的「专业黑话图解辞典」", "把滑动变焦、轮廓光、物理过冲等 264 个专业视觉名词做成动效图典；叫对名字，AI 一次出片准度直接翻倍。"],
+      ["风格混搭裂变（Style Remix）", "类比：把 2–3 套基础画风调色混搭 + 盖上个人印章", "不死抄单一爆款模板：把你的基础风格库两两混搭，再叠加中韩双语字幕、手绘标注等个人指纹，长出独一无二的个人辨识度。"],
+      ["对标洞察研究报告", "类比：把爆款视频与评论区需求拆成「可视化作战地图」", "用专属技能 meizi-benchmark-review，把对标逐秒结构、口播金句、评论区高频痛点与证据链做成交互看板，并顺手把新规律回写 ME.md。"]
     ];
 
     const ATLAS_RAW = window.MEIZI_ATLAS_DATA || { items: [], decades: [], chapters: [] };
     const MOTION_RAW = window.MEIZI_MOTION_DATA || { cards: [] };
+    const MOTION_PROMPT_RAW = window.MEIZI_MOTION_PROMPT_DATA || { items: [] };
+
+    const PERSONAL_FINGERPRINTS = [
+      { id: "bilingual", label: "无黑框极简中韩双语字幕（上中文 + 下 해요체）", defaultOn: true },
+      { id: "sketch", label: "12年美术生白纸手绘标注 / 线稿插画点缀", defaultOn: true },
+      { id: "breath", label: "60% 环境音与低饱和胶片呼吸留白", defaultOn: true },
+      { id: "progress", label: "顶部 4 段极简进度条（口播提完播）", defaultOn: false },
+      { id: "persona", label: "广州韩系山野 × 朝汉家庭反差生活感", defaultOn: false }
+    ];
+    let selectedRemixKits = ["warm-editorial-zine", "fuji-forest-film"];
+    let selectedFps = new Set(PERSONAL_FINGERPRINTS.filter(f => f.defaultOn).map(f => f.id));
 
     let activeScenario = SCENARIOS[0];
     let selectedEra = "all";
@@ -1322,10 +1483,93 @@ git push -u origin main</div>
       `).join("");
     }
 
+    function renderRemixStudio() {
+      const kitBox = document.getElementById("remixKitPills");
+      const fpBox = document.getElementById("remixFpPills");
+      if (!kitBox || !fpBox) return;
+      kitBox.innerHTML = STYLE_KITS.map(k => {
+        const on = selectedRemixKits.includes(k.id);
+        return `<button class="remix-pill ${on ? 'active' : ''}" onclick="toggleRemixKit('${k.id}')">${on ? '✓ ' : '+ '}${k.name}</button>`;
+      }).join("");
+      fpBox.innerHTML = PERSONAL_FINGERPRINTS.map(f => {
+        const on = selectedFps.has(f.id);
+        return `<button class="remix-pill fp ${on ? 'active' : ''}" onclick="toggleRemixFp('${f.id}')">${on ? '★ ' : '+ '}${f.label}</button>`;
+      }).join("");
+      document.getElementById("remixOutput").textContent = buildRemixPrompt();
+    }
+
+    function toggleRemixKit(id) {
+      const idx = selectedRemixKits.indexOf(id);
+      if (idx >= 0) {
+        if (selectedRemixKits.length <= 1) { showToast("至少保留 1 套基础风格"); return; }
+        selectedRemixKits.splice(idx, 1);
+      } else {
+        if (selectedRemixKits.length >= 3) { showToast("混搭最多选 3 套基础风格，避免画面杂乱"); return; }
+        selectedRemixKits.push(id);
+      }
+      renderRemixStudio();
+    }
+
+    function toggleRemixFp(id) {
+      if (selectedFps.has(id)) selectedFps.delete(id);
+      else selectedFps.add(id);
+      renderRemixStudio();
+    }
+
+    function buildRemixPrompt() {
+      const chosen = selectedRemixKits.map(id => STYLE_KITS.find(k => k.id === id)).filter(Boolean);
+      const fps = PERSONAL_FINGERPRINTS.filter(f => selectedFps.has(f.id)).map(f => f.label);
+      const mainKit = chosen[0];
+      const subKits = chosen.slice(1);
+      return `【梅子专属「风格混搭 + 个人指纹」蒙皮指令】\n工作场景：${activeScenario.label}\n主基底风格（占 65%）：${mainKit ? mainKit.name + '（色板 ' + mainKit.colors.slice(0,3).join('/') + '）' : '默认'}\n${subKits.length ? '融合点缀风格（占 35%）：' + subKits.map(k => k.name + '（提取：' + k.notes.slice(0,30) + '…）').join(' + ') + '\n' : ''}强制叠加梅子个人指纹：${fps.length ? fps.join('；') : '保持简洁克制去营销号味'}\n执行顺序：先给我 1 版白模骨架确认结构，再按此混搭皮肤出首镜定调图，确认后批量生成！`;
+    }
+
+    function copyRemixPrompt() {
+      copyStr(buildRemixPrompt());
+    }
+
+    function renderMotionPrompt() {
+      const grid = document.getElementById("mpGrid");
+      if (!grid) return;
+      const q = (document.getElementById("mpSearch").value || "").trim().toLowerCase();
+      const grp = document.getElementById("mpGroup").value;
+      const items = (MOTION_PROMPT_RAW.items || []).filter(it => {
+        if (grp !== "all" && it.group !== grp) return false;
+        if (q && !`${it.id} ${it.nameCn} ${it.nameEn} ${it.meaning} ${it.promptCn} ${it.section} ${it.packLabel}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById("mpStats").innerHTML =
+        `当前显示 <strong>${items.length}</strong> / ${MOTION_PROMPT_RAW.total || (MOTION_PROMPT_RAW.items || []).length} 个官方简体中文电影运镜·光影·物理动效术语`;
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">没有找到匹配的术语，换个中英文关键词试试～</div>`;
+        return;
+      }
+      grid.innerHTML = items.map(it => {
+        const aiCmd = `【调用 264 运镜光影动效词典】\n应用场景：${activeScenario.label}\n精准术语：${it.id} ${it.nameCn}（${it.nameEn}｜${it.packLabel}）\n视觉效果定义：${it.meaning}\n导演参考写法：${it.promptCn}\n请将该专业运镜/光影/物理动效精准融入我当前项目（如用 Remotion/HyperFrames/生图生视频，请直接对应实现参数）。`;
+        return `
+          <article class="mp-card">
+            <div class="mp-top">
+              <span class="mp-code">${it.id}</span>
+              <span class="fx-style-tag">${it.group} · ${it.section}</span>
+            </div>
+            <h3 style="margin:2px 0 0;font-size:16px;">${it.nameCn} <span style="font-size:12.5px;color:var(--muted);font-weight:500;">${it.nameEn}</span></h3>
+            <p style="margin:0;font-size:12.5px;color:#3E3C37;">${it.meaning}</p>
+            <div class="mp-prompt">🎬 <strong>示例：</strong>${it.promptCn}</div>
+            <div style="display:flex;gap:8px;margin-top:auto;">
+              <a class="btn" href="${it.demoUrl}" target="_blank" style="text-decoration:none;">看动效演示 ↗</a>
+              <button class="btn btn-primary" style="margin-left:auto;" onclick='copyStr(${JSON.stringify(aiCmd)})'>📋 复制给 AI</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     // Boot
     buildScenarioBar();
     initAtlasFilters();
     applyFilters();
+    renderMotionPrompt();
+    renderRemixStudio();
     renderKits();
     renderWireframes();
     renderMotion();

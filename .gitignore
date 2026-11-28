@@ -22,3 +22,7 @@ assets/atlas_images/
 01_projects/**/*.mp4
 01_projects/**/*.mov
 01_projects/**/*.wav
+# 私人跨 AI 记忆导入与敏感资料隔离区（绝对禁止推上公开 GitHub）
+03_private_memory/
+02_analytics/benchmark_reports/
+02_analytics/*_private*
