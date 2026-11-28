@@ -27,7 +27,7 @@
    - `video-talkcraft`：**108 张真实 Remotion 口播动效配方卡**（含 7 大类 + 8 种主题视频画框 + 六式运动承接转场）。
    - `hyperframes`：**450+ 可编辑 HTML 视觉/转场/标题/3D/粒子组件**。
    - `scripts/sfx_search.py`：免 API Key 检索下载 Freesound CC0 高质量转场/自然/纸张音效。
-6. **端到端视频主工作流 & 对标复盘研究看板**：`video-main-workflow` + `remotion-skills` + `jianying-video-prod` + 新增专属技能 **`meizi-benchmark-review`**（对标账号洞察 & 个人复盘 4 模块交互式 HTML 研究报告）。
+6. **端到端视频主工作流 & 对标复盘研究看板 & 高颜值 PPTX 生成**：`video-main-workflow` + `remotion-skills` + `jianying-video-prod` + **`meizi-benchmark-review`**（对标账号洞察 & 个人复盘 4 模块交互式 HTML 研究报告）+ **`meizi-pptx-deck`**（直连 6 套风格皮肤与 `.venv` `python-pptx` 一键生成可编辑 PPTX）。
 
 ## 3. 铁律与红线
 - **主号红线**：主号只产出与梅子人设强相关的生活/山野/朝汉日常/亲子户外内容，**不发 AI 代码教学**。
