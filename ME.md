@@ -10,11 +10,9 @@
 - **GitHub 云端资产仓 & 在线视觉图鉴官网**：
   - GitHub 仓库：`https://github.com/hohyangmae-crypto/meizi-creative-os`（SSH 免密推送已打通）
   - 在线 504 视觉图鉴永久网址：`https://hohyangmae-crypto.github.io/meizi-creative-os/`
-- **5 平台运营矩阵与语言规范（国内外一鱼五吃）**：
-  - **国内 3 平台（抖音 `梅子♣️` / 微信视频号 / 小红书）**：使用 `剪映专业版` 极速流或 Remotion 科技感流；默认无黑框极简 **中韩双语字幕（上中文 + 下地道韩语 `해요체`）**（`subtitles.srt`）。
-  - **海外 2 平台（Instagram `인스타그램` / YouTube `유튜브`，均已有账号）**：使用 `CapCut` 或 Remotion 渲染；**统一主打「韩语 `해요체` + 英语（KO + EN）」双语路线**！
-    - Instagram Reels & YouTube Shorts 屏幕字幕默认导入 **`subtitles_ko_en.srt`（上韩语主 + 下英语副）**，搭配韩英双语 Caption 与韩国/国际热门 Hashtag；
-    - YouTube 额外挂载独立多语软字幕轨（`subtitles_ko.srt` / `subtitles_en.srt` / `subtitles_zh.srt`）+ 韩英双语标题、章节时间码与高点击 Thumbnail。
+- **5 平台运营矩阵与省 Token 优先级（现阶段主攻：抖音 + 视频号）**：
+  - **【当前主攻 · 默认仅做这 2 个】抖音 `梅子♣️` + 微信视频号**：每次作业前先确认平台范围，默认只出 1 版中韩双语（`subtitles.srt`：上中文 + 下自然韩语 `해요체`）成片及抖音/视频号两套文案，绝不无故浪费 Token！
+  - **【按需扩展 · 仅明确点名时才做】小红书 / Instagram `인스타그램` / YouTube `유튜브`**：IG 与 YouTube 均已有账号；仅当梅子明确要求同步海外或小红书时，再额外启用「韩语 `해요체` + 英语（KO + EN）」双语字幕（`subtitles_ko_en.srt` + 三轨独立软字幕）与对应发布包。
 - **核心创作诉求（极其重要！）**：
   - **严禁**在 `梅子♣️` 主号里混发 AI 代码教程或软件教学！
   - 我学习那些高赞 AI/科技博主（`riverisbuilding`、`SuperCC`、`恐龙哥`、`一页枝鸥`、`明朗指北`、`六叔ultra`、`嗯噼嘻`），是想**把他们幕后的工作架构（GitHub + 个人知识库 + 视觉图鉴 + 白模 + Skill + 动效库）和那种高级、克制、有科技感/设计感的视听包装方式，全部装进我的 AI 系统里**！
